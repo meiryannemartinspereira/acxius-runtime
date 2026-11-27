@@ -3,9 +3,7 @@
 
 Execution::Execution()
     : state(ExecutionState::Created)
-{
-
-}
+{}
 
 ExecutionState Execution::getState() const
 {

@@ -3,18 +3,20 @@
 
 class Session;
 class Execution;
+class Environment;
 
 class ExecutionContext
 {
-    private:
-        Session& session;
-        Execution& execution;
+private:
+    Session& session;
+    Execution& execution;
 
-    public:
-        ExecutionContext(Session& session, Execution& execution);
+public:
+    ExecutionContext(Session& session, Execution& execution);
 
-        Session& getSession();
-        Execution& getExecution();
+    Session& getSession();
+    Execution& getExecution();
+    Environment& getEnvironment();
 };
 
 #endif

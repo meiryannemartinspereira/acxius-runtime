@@ -15,3 +15,8 @@ Execution& ExecutionContext::getExecution()
 {
     return execution;
 }
+
+Environment& ExecutionContext::getEnvironment()
+{
+    return session.getEnvironment();
+}
