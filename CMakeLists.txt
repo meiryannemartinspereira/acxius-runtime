@@ -37,3 +37,13 @@ target_include_directories(acxius-runtime
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
+
+add_executable(acxius-integration
+    main.cpp
+)
+
+target_link_libraries(acxius-integration
+    PRIVATE
+        acxius-runtime
+        acxius-engine
+)

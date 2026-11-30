@@ -1,4 +1,6 @@
 #include "runtime.hpp"
+#include "engine/engine.hpp"
+#include "../environment/environment.hpp"
 #include <stdexcept>
 
 Session& Runtime::createSession(const std::string& id)
@@ -58,4 +60,36 @@ ExecutionContext Runtime::createContext(
     Execution& execution = getExecution(executionId);
 
     return ExecutionContext(session, execution);
+}
+
+double Runtime::execute(
+    const std::string& sessionId,
+    const std::string& executionId,
+    const std::string& source
+)
+{
+    ExecutionContext context = createContext(sessionId, executionId);
+
+    Execution& execution = context.getExecution();
+
+    execution.start();
+
+    try
+    {
+        Engine engine;
+
+        double result = engine.execute(
+            source,
+            context.getEnvironment()
+        );
+
+        execution.complete();
+
+        return result;
+    }
+    catch (...)
+    {
+        execution.fail();
+        throw;
+    }
 }

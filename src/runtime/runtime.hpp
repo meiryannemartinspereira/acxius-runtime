@@ -26,6 +26,12 @@ public:
         const std::string& sessionId,
         const std::string& executionId
     );
+
+    double execute(
+        const std::string& sessionId,
+        const std::string& executionId,
+        const std::string& source
+    );
 };
 
 #endif
